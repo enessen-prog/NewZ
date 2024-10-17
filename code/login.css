@@ -5,7 +5,7 @@ body {
     background: url("../image/fondlogin.jpg") no-repeat center center fixed;
     background-size: cover;
     font-family: Arial, sans-serif;
-    filter: alpha(opacity=40); /* Assombrit toute l'image de fond */
+    filter: alpha(opacity=40); / Assombrit toute l'image de fond /
 
 }
 
@@ -28,6 +28,11 @@ input[type="password"] {
     width: 100%;
     padding: 10px;
     margin: 10px 0;
+    border: 2px solid transparent; / Bordure transparente /
+    border-radius: 5px; / Coins arrondis si vous le souhaitez /
+    background: linear-gradient(white, white) padding-box, / Arrière-plan pour le champ lui-même /
+    linear-gradient(45deg, blue, red) border-box; / Dégradé de la bordure /
+    outline: none; / Enlève le contour par défaut au focus */
 }
 input[type="submit"] {
     width: 100%;
