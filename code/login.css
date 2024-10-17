@@ -1,0 +1,40 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* Prend toute la hauteur de la fenêtre */
+    background: url("../image/fondlogin.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    filter: alpha(opacity=40); /* Assombrit toute l'image de fond */
+
+}
+
+form {
+    margin: 70px auto;
+    width: 300px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 10px;
+
+}
+form img {
+    display: block;
+    margin: auto;
+    width: 150px;
+    height: 150px;
+}
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+input[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background-color: #052873;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
