@@ -1,74 +1,42 @@
 <?php
 session_start();
+$errorMessage = "";
 
-// Connexion à la base de données
-$host = "localhost";
-$user = "root";
-$password = "";
-$dbname = "newz";
-
-try {
-    $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
-}
-
-// Vérification si le formulaire est soumis
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (!empty($_POST['email']) && !empty($_POST['mdp'])) {
-        $email = trim($_POST['email']);
-        $mdp = $_POST['mdp'];
-
-        // Vérification si l'utilisateur existe déjà
-        $query = $conn->prepare("SELECT * FROM user WHERE email = :email");
-        $query->bindParam(':email', $email);
-        $query->execute();
-        $user = $query->fetch(PDO::FETCH_ASSOC);
-
-        if ($user) {
-            // Si l'utilisateur existe, on vérifie le mot de passe
-            if (password_verify($mdp, $user['mdp'])) {
-                // Connexion réussie, on sauvegarde les informations de session
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['email'] = $user['email'];
-                $_SESSION['pseudo'] = $user['pseudo'];
-                $_SESSION['admin'] = $user['admin'];
-
-                // Redirection vers la page d'accueil
-                header('Location: accueil.php');
-                exit;
-            } else {
-                echo "Mot de passe incorrect.";
-            }
-        } else {
-            // Si l'utilisateur n'existe pas, on le crée
-            $pseudo = "GuerrierZ"; // Pseudo par défaut
-            $hashedMdp = password_hash($mdp, PASSWORD_BCRYPT); // Hachage du mot de passe
-
-            // Insertion du nouvel utilisateur
-            $insertQuery = $conn->prepare("INSERT INTO user (email, mdp, pseudo) VALUES (:email, :mdp, :pseudo)");
-            $insertQuery->bindParam(':email', $email);
-            $insertQuery->bindParam(':mdp', $hashedMdp);
-            $insertQuery->bindParam(':pseudo', $pseudo);
-
-            if ($insertQuery->execute()) {
-                // Création réussie, on récupère l'ID de l'utilisateur
-                $userId = $conn->lastInsertId();
-                $_SESSION['user_id'] = $userId;
-                $_SESSION['email'] = $email;
-                $_SESSION['pseudo'] = $pseudo;
-                $_SESSION['admin'] = 0; // Par défaut, non-admin
-
-                // Redirection vers la page d'accueil
-                header('Location: accueil.php');
-                exit;
-            } else {
-                echo "Erreur lors de la création de l'utilisateur.";
-            }
-        }
-    } else {
-        echo "Veuillez remplir tous les champs.";
-    }
+// Récupération du message d'erreur stocké dans la session
+if (isset($_SESSION['errorMessage'])) {
+    $errorMessage = $_SESSION['errorMessage'];
+    unset($_SESSION['errorMessage']); // On supprime le message pour qu'il ne soit pas réaffiché
 }
 ?>
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+    <title>Connexion</title>
+</head>
+<body>
+<form action="verification_login.php" method="POST">
+    <img src="/tp_php/image/logo.png" alt="Logo du site" width="200" height="200">
+    <h2>Connexion</h2>
+
+    <?php if (!empty($errorMessage)) : ?>
+    <div style="color: red;">
+        <?php echo $errorMessage; ?>
+    </div>
+    <?php endif; ?>
+
+
+    <label>Email :</label>
+    <input type="email" name="email" placeholder="Entrez l'email" required> <!-- Assurez-vous que le name est "email" -->
+
+    <label>Mot de passe :</label>
+    <input type="password" name="mdp" placeholder="Entrez votre mot de passe" required>
+
+    <input type="submit" value="Connexion">
+</form>
+</body>
+</html>
