@@ -1,22 +1,29 @@
 <?php include 'header.php'; ?>
 
-    <main>
-        <section id="Article">
-            <h2>Article</h2>
-            <p>Ici, vous pouvez parler de vos articles.</p>
-        </section>
+<main>
 
-        <section id="about">
-            <h2>À propos de nous</h2>
+</main>
 
-            <p>Un paragraphe sur vous ou votre entreprise.</p>
-        </section>
-
-        <section id="contact">
-            <h2>Contactez-nous</h2>
-
-            <p>Formulaire de contact ou informations.</p>
-        </section>
-    </main>
-
+<div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
 <?php include 'footer.php'; ?>
