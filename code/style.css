@@ -7,7 +7,9 @@ body {
     background-color: c;
 
 }
-
+main {
+    padding-top: 150px;
+}
 
 nav {
     padding: 10px 0;
@@ -39,6 +41,8 @@ nav a {
     padding: 4px;
 }
 
+
+
 nav img {
     vertical-align: middle;
 }
@@ -68,7 +72,7 @@ ul {
 
 }
 ul li a:hover {
-    color: #ffffff; /* Change la couleur du texte lors du survol */
+    color: #afafaf; /* Change la couleur du texte lors du survol */
 }
 
 /* Animation de soulignement au survol */
@@ -100,6 +104,7 @@ ul li a:hover::after {
     left: 0;
     background: #220745;
     overflow: hidden;
+    z-index: -1;
 }
 
 .background span {
@@ -109,7 +114,7 @@ ul li a:hover::after {
     backface-visibility: hidden;
     position: absolute;
     animation: move;
-    animation-duration: 50;
+    animation-duration: 50s;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
 }
@@ -178,120 +183,74 @@ ul li a:hover::after {
     transform-origin: 23vw 16vh;
     box-shadow: -40vmin 0 5.251088188530212vmin currentColor;
 }
-.background span:nth-child(7) {
-    color: #ff7b00;
-    top: 31%;
-    left: 74%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -21vw 22vh;
-    box-shadow: -40vmin 0 5.778754261519vmin currentColor;
+
+
+
+marquee {
+    position: absolute;
+    transform: translate(-50%, -50%); /* Décale l'élément vers le centre */
+    font-size: 2em;
+    color: white;
 }
-.background span:nth-child(8) {
-    color: #ff7b00;
-    top: 73%;
-    left: 72%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 18vw 1vh;
-    box-shadow: -40vmin 0 5.7135403068871vmin currentColor;
+
+.article-form {
+    margin: 20px auto;
+    max-width: 600px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
 }
-.background span:nth-child(9) {
-    color: #ff7b00;
-    top: 35%;
-    left: 36%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -17vw 16vh;
-    box-shadow: -40vmin 0 5.86304810267153vmin currentColor;
+
+.article-form input, .article-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
 }
-.background span:nth-child(10) {
-    color: #ff7b00;
-    top: 32%;
-    left: 86%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -21vw -13vh;
-    box-shadow: 40vmin 0 5.746084282562629vmin currentColor;
+
+.article-form button {
+    padding: 10px 20px;
+    background-color: #ff7b00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
-.background span:nth-child(11) {
-    color: #ff7b00;
-    top: 73%;
-    left: 57%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -21vw 22vh;
-    box-shadow: -40vmin 0 5.820943733929283vmin currentColor;
+
+.article-form button:hover {
+    background-color: #ff5a00;
 }
-.background span:nth-child(12) {
-    color: #ff7b00;
-    top: 90%;
-    left: 77%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 1vw 1vh;
-    box-shadow: -40vmin 0 5.072771915186383vmin currentColor;
+
+.article-container {
+    margin: 20px auto;
+    max-width: 800px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    text-align: left;
 }
-.background span:nth-child(13) {
-    color: #ff7b00;
-    top: 63%;
-    left: 64%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 16vw 15vh;
-    box-shadow: -40vmin 0 5.624512147437304vmin currentColor;
+
+.article {
+    margin-bottom: 20px;
 }
-.background span:nth-child(14) {
+
+.article h3 {
     color: #ff7b00;
-    top: 13%;
-    left: 92%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 4vw -11vh;
-    box-shadow: -40vmin 0 5.824202063578811vmin currentColor;
+    margin-bottom: 10px;
 }
-.background span:nth-child(15) {
-    color: #ff7b00;
-    top: 72%;
-    left: 60%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -15vw -19vh;
-    box-shadow: 40vmin 0 5.019774101385679vmin currentColor;
+
+.article p {
+    color: white;
 }
-.background span:nth-child(16) {
-    color: #ff7b00;
-    top: 53%;
-    left: 23%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -23vw 21vh;
-    box-shadow: -40vmin 0 5.497466274855795vmin currentColor;
+
+hr {
+    border-color: rgba(255, 255, 255, 0.3);
 }
-.background span:nth-child(17) {
-    color: #ff7b00;
-    top: 73%;
-    left: 41%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 2vw -22vh;
-    box-shadow: -40vmin 0 5.951098138615816vmin currentColor;
-}
-.background span:nth-child(18) {
-    color: #ff7b00;
-    top: 93%;
-    left: 4%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 24vw 24vh;
-    box-shadow: -40vmin 0 5.691757999705904vmin currentColor;
-}
-.background span:nth-child(19) {
-    color: #ff7b00;
-    top: 12%;
-    left: 23%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -1vw 5vh;
-    box-shadow: 40vmin 0 5.652709160749762vmin currentColor;
+h3 {
+    padding-top: 30px;
+    font-size: 2em;
+    color: white;
 }
