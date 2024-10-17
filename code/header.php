@@ -10,12 +10,14 @@
 <header>
     <nav>
         <ul>
-            <li><a href="accueil.php">Accueil</a></li>
-            <li><a href="#Article">Articles</a></li>
-            <li><img src="/tp_php/image/logo.png" alt="Logo du site" width="200" height="200"></li>
-            <li><a href="#about">À propos</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><img src="/tp_php/image/logo.png" alt="Logo du site" width="100" height="100"></li>
+            <li><a href="accueil.php" class="link">Accueil</a></li>
+            <li><a href=""class="link">Articles</a></li>
+            <li><a href=""class="link">Recherche</a></li>
+            <li><a href=""class="link">Donner votre avis</a></li>
+            <li><a href="login.html"class="link">Connexion</a></li>
         </ul>
     </nav>
-    <h1>Bienvenue sur New Z</h1>
 </header>
+
+
