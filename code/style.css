@@ -1,14 +1,22 @@
-
 body {
-    font-family: Arial, sans-serif;
+    font-family: Bahnschrift;
     margin: 0;
     padding: 0;
     text-align: center;
-    background-color: c;
-
+    background-color: #220745;
 }
+
 main {
     padding-top: 150px;
+    min-height: 100vh; /* Assure que le contenu occupe toute la hauteur de la page */
+    display: flex;
+    flex-direction: column;
+}
+
+.articles {
+    flex-grow: 1; /* Fait en sorte que la section d'articles prenne tout l'espace disponible */
+    overflow-y: auto; /* Ajoute une barre de défilement verticale si nécessaire */
+    padding-bottom: 60px; /* Ajoute un peu d'espace pour que les articles ne se collent pas au footer */
 }
 
 nav {
@@ -40,23 +48,6 @@ nav a {
     font-size: 30px;
     padding: 4px;
 }
-
-
-
-nav img {
-    vertical-align: middle;
-}
-
-footer {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    text-align: center;
-    padding: 10px 0;
-    position: fixed;
-    width: 100%;
-    bottom: 0;
-}
-
 .link {
     text-decoration: none;
     color: #fff;
@@ -184,6 +175,86 @@ ul li a:hover::after {
     box-shadow: -40vmin 0 5.251088188530212vmin currentColor;
 }
 
+footer {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    bottom: 0;
+    z-index: 100;
+}
+
+/* Style pour les articles */
+.articles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.article {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 80%;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.article:hover {
+    transform: scale(1.02);
+}
+
+.article h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.article p {
+    font-size: 16px;
+    color: #555;
+}
+
+.article em {
+    color: #999;
+    font-style: italic;
+}
+
+/* Optionnel: Style pour la présentation */
+.presentation {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Background animé */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background span {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    animation: move 20s infinite ease-in-out;
+    border-radius: 50%;
+}
+
+/* Tu peux personnaliser les span comme tu veux */
+@keyframes move {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-1000px); }
+}
 
 
 marquee {
@@ -193,64 +264,7 @@ marquee {
     color: white;
 }
 
-.article-form {
-    margin: 20px auto;
-    max-width: 600px;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 20px;
-    border-radius: 10px;
-    color: white;
-}
-
-.article-form input, .article-form textarea {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: none;
-    border-radius: 5px;
-}
-
-.article-form button {
-    padding: 10px 20px;
-    background-color: #ff7b00;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.article-form button:hover {
-    background-color: #ff5a00;
-}
-
-.article-container {
-    margin: 20px auto;
-    max-width: 800px;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 20px;
-    border-radius: 10px;
-    color: white;
-    text-align: left;
-}
-
-.article {
-    margin-bottom: 20px;
-}
-
-.article h3 {
-    color: #ff7b00;
-    margin-bottom: 10px;
-}
-
-.article p {
-    color: white;
-}
-
-hr {
-    border-color: rgba(255, 255, 255, 0.3);
-}
 h3 {
     padding-top: 30px;
     font-size: 2em;
     color: white;
-}
