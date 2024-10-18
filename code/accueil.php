@@ -19,8 +19,9 @@
         <span></span>
     </div>
 
-    <div class="article">
+    <div class="articles">
         <?php
+        // Connexion à la base de données
         $host = 'localhost';
         $db = 'newz';
         $user = 'root';
@@ -33,15 +34,16 @@
             die("La connexion a échoué: " . $conn->connect_error);
         }
 
-        // Requête pour récupérer le dernier article
-        $sql = "SELECT titre, description, pseudo FROM article ORDER BY created_at DESC LIMIT 1";
+        // Requête pour récupérer tous les articles
+        $sql = "SELECT titre, description, pseudo FROM article ORDER BY created_at DESC";
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
+            // Boucle pour afficher chaque article
             while($row = $result->fetch_assoc()) {
                 echo "<div class='article'>";
-                echo "<h2>" . htmlspecialchars($row['titre']) . "</h2>";
-                echo "<p>" . htmlspecialchars($row['description']) . "</p>";
+                echo "<h2>Titre: " . htmlspecialchars($row['titre']) . "</h2>";
+                echo "<p>Description: " . htmlspecialchars($row['description']) . "</p>";
                 echo "<p><em>Par: " . htmlspecialchars($row['pseudo']) . "</em></p>";
                 echo "</div>";
             }
