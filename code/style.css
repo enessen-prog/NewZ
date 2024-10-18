@@ -1,39 +1,270 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: Bahnschrift;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    text-align : center;
-}
-
-header {
-    background-color: #ff6e00;
-    color: white;
-    padding: 10px 0;
     text-align: center;
+    background-color: #220745;
 }
 
-header nav ul {
+main {
+    padding-top: 150px;
+    min-height: 100vh; /* Assure que le contenu occupe toute la hauteur de la page */
+    display: flex;
+    flex-direction: column;
+}
+
+.articles {
+    flex-grow: 1; /* Fait en sorte que la section d'articles prenne tout l'espace disponible */
+    overflow-y: auto; /* Ajoute une barre de défilement verticale si nécessaire */
+    padding-bottom: 60px; /* Ajoute un peu d'espace pour que les articles ne se collent pas au footer */
+}
+
+nav {
+    padding: 10px 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    top: 0;
+    backdrop-filter: blur(2px);
+}
+
+nav ul {
     list-style-type: none;
     padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-header nav ul li {
-    display: inline;
+nav li {
     margin: 0 15px;
 }
 
-header nav ul li a {
-    color: white;
+nav a {
     text-decoration: none;
+    color: white;
+    font-size: 30px;
+    padding: 4px;
+}
+.link {
+    text-decoration: none;
+    color: #fff;
+    padding: 0.5rem;
+    position: relative;
+}
+
+ul {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    list-style: none;
+
+}
+ul li a:hover {
+    color: #afafaf; /* Change la couleur du texte lors du survol */
+}
+
+/* Animation de soulignement au survol */
+ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #ffffff; /* Couleur de l'animation de soulignement */
+    left: 0;
+    bottom: 0;
+    transition: width 0.3s ease; /* Animation de la largeur */
+}
+
+ul li a:hover::after {
+    width: 100%; /* Soulignement sur toute la largeur du lien lors du survol */
+}
+@keyframes move {
+    100% {
+        transform: translate3d(0, 0, 1px) rotate(360deg);
+    }
+}
+
+.background {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background: #220745;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.background span {
+    width: 20vmin;
+    height: 20vmin;
+    border-radius: 20vmin;
+    backface-visibility: hidden;
+    position: absolute;
+    animation: move;
+    animation-duration: 50s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+
+.background span:nth-child(0) {
+    color: #ff7b00;
+    top: 36%;
+    left: 42%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: 4vw -7vh;
+    box-shadow: -40vmin 0 5.993752027033968vmin currentColor;
+}
+.background span:nth-child(1) {
+    color: #ff7b00;
+    top: 69%;
+    left: 61%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: -17vw 14vh;
+    box-shadow: -40vmin 0 5.95949734348859vmin currentColor;
+}
+.background span:nth-child(2) {
+    color: #ff7b00;
+    top: 87%;
+    left: 76%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: 25vw -6vh;
+    box-shadow: -40vmin 0 5.449537494383477vmin currentColor;
+}
+.background span:nth-child(3) {
+    color: #ff7b00;
+    top: 21%;
+    left: 45%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: 18vw 1vh;
+    box-shadow: -40vmin 0 5.774503424070421vmin currentColor;
+}
+.background span:nth-child(4) {
+    color: #ff7b00;
+    top: 42%;
+    left: 65%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: 14vw 16vh;
+    box-shadow: 40vmin 0 5.9709073241269675vmin currentColor;
+}
+.background span:nth-child(5) {
+    color: #ff7b00;
+    top: 39%;
+    left: 42%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: 20vw 13vh;
+    box-shadow: 40vmin 0 5.5342059939114465vmin currentColor;
+}
+.background span:nth-child(6) {
+    color: #ff7b00;
+    top: 89%;
+    left: 98%;
+    animation-duration: 6s;
+    animation-delay: -1s;
+    transform-origin: 23vw 16vh;
+    box-shadow: -40vmin 0 5.251088188530212vmin currentColor;
 }
 
 footer {
-    background-color: #333;
+    background-color: rgba(255, 255, 255, 0.1);
     color: white;
     text-align: center;
     padding: 10px 0;
-    position: fixed;
     width: 100%;
     bottom: 0;
+    z-index: 100;
 }
+
+/* Style pour les articles */
+.articles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.article {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 80%;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.article:hover {
+    transform: scale(1.02);
+}
+
+.article h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.article p {
+    font-size: 16px;
+    color: #555;
+}
+
+.article em {
+    color: #999;
+    font-style: italic;
+}
+
+/* Optionnel: Style pour la présentation */
+.presentation {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Background animé */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background span {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    animation: move 20s infinite ease-in-out;
+    border-radius: 50%;
+}
+
+/* Tu peux personnaliser les span comme tu veux */
+@keyframes move {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-1000px); }
+}
+
+
+marquee {
+    position: absolute;
+    transform: translate(-50%, -50%); /* Décale l'élément vers le centre */
+    font-size: 2em;
+    color: white;
+}
+
+h3 {
+    padding-top: 30px;
+    font-size: 2em;
+    color: white;

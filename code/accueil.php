@@ -1,22 +1,59 @@
 <?php include 'header.php'; ?>
 
-    <main>
-        <section id="Article">
-            <h2>Article</h2>
-            <p>Ici, vous pouvez parler de vos articles.</p>
-        </section>
+<main>
+    <div class="presentation">
+        <marquee behavior="scroll" direction="left" scrollamount="8">
+            Bienvenue sur NewZ ! Suivez les actualités de Dragon Ball Z !
+        </marquee>
+        <h3>Voici les derniers articles !</h3>
+    </div>
 
-        <section id="about">
-            <h2>À propos de nous</h2>
+    <div class="background">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
 
-            <p>Un paragraphe sur vous ou votre entreprise.</p>
-        </section>
+    <div class="articles">
+        <?php
+        // Connexion à la base de données
+        $host = 'localhost';
+        $db = 'newz';
+        $user = 'root';
+        $pass = '';
 
-        <section id="contact">
-            <h2>Contactez-nous</h2>
+        $conn = new mysqli($host, $user, $pass, $db);
 
-            <p>Formulaire de contact ou informations.</p>
-        </section>
-    </main>
+        // Vérification de la connexion
+        if ($conn->connect_error) {
+            die("La connexion a échoué: " . $conn->connect_error);
+        }
+
+        // Requête pour récupérer tous les articles
+        $sql = "SELECT titre, description, pseudo FROM article ORDER BY created_at DESC";
+        $result = $conn->query($sql);
+
+        if ($result->num_rows > 0) {
+            // Boucle pour afficher chaque article
+            while($row = $result->fetch_assoc()) {
+                echo "<div class='article'>";
+                echo "<h2>Titre: " . htmlspecialchars($row['titre']) . "</h2>";
+                echo "<p>Description: " . htmlspecialchars($row['description']) . "</p>";
+                echo "<p><em>Par: " . htmlspecialchars($row['pseudo']) . "</em></p>";
+                echo "</div>";
+            }
+        } else {
+            echo "<p>Aucun article disponible pour le moment.</p>";
+        }
+
+        $conn->close();
+        ?>
+    </div>
+</main>
 
 <?php include 'footer.php'; ?>
