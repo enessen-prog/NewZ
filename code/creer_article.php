@@ -1,16 +1,27 @@
-<?php
-session_start();
+<!DOCTYPE html>
+<html lang="fr">
 
-// Connexion à la base de données
-$host = "localhost";
-$user = "root";
-$password = "";
-$dbname = "newz";
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--<link rel="stylesheet" href="login.css">  -->
+    <title>Connexion</title>
+</head>
+<body>
+<h2> Créer un nouvel article </h2>
+<form action="verification_creer_article.php" method="POST">
 
-try {
-    $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
-}
-/?>
+    <label for="titre"> Titre : </label>
+    <input type="text" name="titre" id="titre" placeholder="Veuiller entrez votre titre" >
+
+    <label for="contenue"> Catégorie : </label>
+    <textarea name="contenue" id="contenue" placeholder="Veuiller entrez le contenue de l'article"></textarea>
+
+    <label for="categorie">Catégorie :</label>
+    <select id="categorie" name="categorie_id[]" multiple required>
+    </select>
+
+        <input type="submit" value="creer article">
+</form>
+</body>
+</html>
