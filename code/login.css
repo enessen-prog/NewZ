@@ -6,15 +6,17 @@ body {
     background-size: cover;
     font-family: Arial, sans-serif;
     filter: alpha(opacity=40); /* Assombrit toute l'image de fond */
-
+    color : white;
 }
 
 form {
     margin: 70px auto;
     width: 300px;
     padding: 35px;
-    background-color: white;
+    background-color: transparent;
     border-radius: 10px;
+    border : 2px solid white;
+    backdrop-filter: blur(10px);
 
 }
 form img {
@@ -33,13 +35,38 @@ input[type="password"] {
     background: linear-gradient(white, white) padding-box, /* Arrière-plan pour le champ lui-même */
     linear-gradient(45deg, blue, red) border-box; /* Dégradé de la bordure */
     outline: none; /* Enlève le contour par défaut au focus */
+
 }
 input[type="submit"] {
     width: 100%;
     padding: 15px;
-    background-color: #052873;
-    color: white;
-    border-radius: 10px;
+    border-radius: 20px;
     border: none;
     cursor: pointer;
+}
+.connexion {
+    padding: 1rem 2rem;
+    font-weight: 700;
+    background: rgb(255, 255, 255);
+    color: blueviolet;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    border-bottom: 2px solid blueviolet;
+    border-right: 2px solid blueviolet;
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+    transition-duration: 1s;
+    transition-property: border-top, border-left, border-bottom, border-right,
+    box-shadow;
+    margin: 10px 5px 5px 5px;
+}
+
+.connexion:hover {
+    border-top: 2px solid blueviolet;
+    border-left: 2px solid blueviolet;
+    border-bottom: 2px solid rgb(238, 103, 238);
+    border-right: 2px solid rgb(238, 103, 238);
+    box-shadow: rgba(240, 46, 170, 0.4) 5px 5px, rgba(240, 46, 170, 0.3) 10px 10px,
+    rgba(240, 46, 170, 0.2) 15px 15px;
+    background: #fdd5fb;
 }

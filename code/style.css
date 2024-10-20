@@ -644,15 +644,22 @@ h3 {
 p {
     font-size: 1em;
     color: white;
+    padding-top: 50px;
+
 }
 
 .no-article {
-    background-color: #ff6e00;
-    color: #721c24;
-    border: 1px solid #ff6e00;
-    border-radius: 5px;
-    padding: 20px;
-    margin: 20px 0;
+    width: 190px;
+    height: 254px;
+    border-radius: 1rem;
+    background-color: #4158D0;
+    background-image: linear-gradient(43deg, #7500ea 0%, #7a1d73 46%, #ff6e00 100%);
+    box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 
+    0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset,
+    rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, 
+    rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, 
+    rgba(0, 0, 0, 0.09) 0px 32px 16px;
+    padding: 50px;
     text-align: center;
     font-size: 18px;
 }
@@ -667,27 +674,56 @@ p {
     margin-right: 10px;
 }
 
+
 .filter-form select {
-    padding: 5px;
+ padding: 5px;
     font-size: 16px;
     border-radius: 5px;
-    border: 1px solid #ccc;
+    border: 1px solid #ff6e00;
 }
 
-.filter-form button {
-    padding: 5px 10px;
-    font-size: 16px;
-    background-color: #ff7b00;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
-}
-
-.filter-form button:hover {
+.filtre:hover {
     background-color: #ff9b33;
 }
 
 label {
     color: white;
+
+}
+
+.filtre {
+    background-color: #ffffff00;
+    color: #fff;
+    width: 8.5em;
+    height: 2.9em;
+    border: #ff6e00 0.2em solid;
+    border-radius: 11px;
+    text-align: right;
+    transition: all 0.6s ease;
+}
+
+.filtre:hover {
+    background-color: #ff6e00;
+    cursor: pointer;
+}
+
+.filtre svg {
+    width: 1.6em;
+    margin: -1.3em 0.6em 1em;
+    position: absolute;
+    display: flex;
+    transition: all 0.6s ease;
+}
+
+.filtre:hover svg {
+    transform: translateX(5px);
+}
+.text {
+    margin: 0 1.4em
+}
+select {
+    padding: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ff6e00;
 }

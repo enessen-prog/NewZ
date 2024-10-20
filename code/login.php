@@ -36,7 +36,7 @@ if (isset($_SESSION['errorMessage'])) {
     <label>Mot de passe :</label>
     <input type="password" name="mdp" placeholder="Entrez votre mot de passe" required>
 
-    <input type="submit" value="Connexion">
+    <input class="connexion" type="submit" value="Connexion">
 </form>
 </body>
 </html>

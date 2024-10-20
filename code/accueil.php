@@ -5,6 +5,12 @@
         <marquee behavior="scroll" direction="left" scrollamount="8">
             Bienvenue sur NewZ ! Suivez les actualités de Dragon Ball Z !
         </marquee>
+        <div class="site-description">
+            <p>
+                NewZ est un site d'information qui a pour but d'informer les fans de Dragon Ball Z,
+                de créer et de partager leurs avis sur l'univers de Dragon Ball Z.
+            </p>
+        </div>
         <h3>Voici les derniers articles !</h3>
     </div>
 
@@ -41,7 +47,14 @@
 
                 ?>
             </select>
-            <button type="submit">Filtrer</button>
+            <button class="filtre" type="submit">
+                    <div class="text">
+                        Filtrer
+                    </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"></path>
+                </svg>
+            </button>
         </form>
     </div>
 
@@ -104,7 +117,7 @@
         $selectedPseudo = isset($_GET['pseudo']) ? $_GET['pseudo'] : '';
 
         // Modification de la requête SQL selon le pseudo sélectionné
-        $sql = "SELECT titre, description, pseudo FROM article";
+        $sql = "SELECT titre, description, pseudo, contenue FROM article";
         if ($selectedPseudo) {
             $sql .= " WHERE pseudo = '" . $conn->real_escape_string($selectedPseudo) . "'"; // Protection contre les injections SQL
         }
@@ -131,12 +144,7 @@
         ?>
     </div>
 
-    <div class="site-description">
-        <p>
-            NewZ est un site d'information qui a pour but d'informer les fans de Dragon Ball Z,
-            de créer et de partager leurs avis sur l'univers de Dragon Ball Z.
-        </p>
-    </div>
+
 </main>
 
 <?php include 'footer.php'; ?>
