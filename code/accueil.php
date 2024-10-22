@@ -11,7 +11,7 @@
     <div class="background">
         <span></span>
         <span></span>
-        <span></span>
+            <span></span>
         <span></span>
         <span></span>
         <span></span>
@@ -35,7 +35,7 @@
         }
 
         // Requête pour récupérer tous les articles
-        $sql = "SELECT titre, description, pseudo FROM article ORDER BY created_at DESC";
+        $sql = "SELECT titre, description, pseudo FROM article ORDER BY titre DESC";
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {

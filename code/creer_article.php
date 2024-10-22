@@ -1,47 +1,43 @@
-<?php
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer un article</title>
+</head>
+<body>
+<form action="verification_creer_article.php" method="POST">
+    <h2>Créer un article</h2>
 
-$host = "localhost";
-$user = "root";
-$password = "";
-$dbname = "newz";
+    <?php if (!empty($errorMessage)) : ?>
+        <div style="color: red;">
+            <?php echo $errorMessage; ?>
+        </div>
+    <?php endif; ?>
 
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Erreur de connexion à la base de données : " . $e->getMessage());
-}
+    <label for="titre">Titre de l'article :</label>
+    <input type="text" id="titre" name="titre" required>
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $title = $_POST['title'];
-    $content = $_POST['content'];
+    <label for="description">Description de l'article :</label>
+    <textarea id="description" name="description" required></textarea>
 
-    if (!empty($title) && !empty($content)) {
-        $stmt = $pdo->prepare("INSERT INTO articles (title, content) VALUES (:title, :content)");
-        $stmt->execute(['title' => $title, 'content' => $content]);
+    <label for="contenue">Contenu:</label>
+    <textarea id="contenue" name="contenue" required></textarea>
 
-        header("Location: index.php");
-        exit;
-    } else {
-        $error = "Veuillez remplir tous les champs.";
-    }
-}
-?>
+    <label for="categories">Catégories :</label>
+    <select id="categories" name="categories[]" multiple required>
+        <!-- Remplir dynamiquement les options de catégories depuis la base de données -->
+        <?php
+        // Connexion à la base de données pour récupérer les catégories
+        $conn = new PDO("mysql:host=localhost;dbname=newz;charset=utf8", "root", "");
+        $categories = $conn->query("SELECT * FROM categorie")->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($categories as $categorie) {
+            echo '<option value="' . $categorie['id'] . '">' . $categorie['nom'] . '</option>';
+        }
+        ?>
+    </select>
 
-<?php include 'header.php'; ?>
+    <input type="submit" value="Créer l'article">
+</form>
+</body>
+</html>
 
-<main>
-    <div class="article-form">
-        <h2>Créer un nouvel article</h2>
-        <?php if (isset($error)): ?>
-            <p style="color: red;"><?php echo $error; ?></p>
-        <?php endif; ?>
-        <form action="creer_article.php" method="post">
-            <input type="text" name="title" placeholder="Titre de l'article" required><br>
-            <textarea name="content" placeholder="Contenu de l'article" rows="5" required></textarea><br>
-            <button type="submit">Publier</button>
-        </form>
-    </div>
-</main>
-
-<?php include 'footer.php'; ?>
