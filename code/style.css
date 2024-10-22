@@ -63,7 +63,7 @@ ul {
 
 }
 ul li a:hover {
-    color: #afafaf; /* Change la couleur du texte lors du survol */
+    color: #ff6d00; /* Change la couleur du texte lors du survol */
 }
 
 /* Animation de soulignement au survol */
@@ -72,7 +72,7 @@ ul li a::after {
     position: absolute;
     width: 0;
     height: 2px;
-    background-color: #ffffff; /* Couleur de l'animation de soulignement */
+    background-color: #ff6d00; /* Couleur de l'animation de soulignement */
     left: 0;
     bottom: 0;
     transition: width 0.3s ease; /* Animation de la largeur */
@@ -87,93 +87,7 @@ ul li a:hover::after {
     }
 }
 
-.background {
-    position: fixed;
-    width: 100vw;
-    height: 100vh;
-    top: 0;
-    left: 0;
-    background: #220745;
-    overflow: hidden;
-    z-index: -1;
-}
 
-.background span {
-    width: 20vmin;
-    height: 20vmin;
-    border-radius: 20vmin;
-    backface-visibility: hidden;
-    position: absolute;
-    animation: move;
-    animation-duration: 50s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-}
-
-
-.background span:nth-child(0) {
-    color: #ff7b00;
-    top: 36%;
-    left: 42%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 4vw -7vh;
-    box-shadow: -40vmin 0 5.993752027033968vmin currentColor;
-}
-.background span:nth-child(1) {
-    color: #ff7b00;
-    top: 69%;
-    left: 61%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: -17vw 14vh;
-    box-shadow: -40vmin 0 5.95949734348859vmin currentColor;
-}
-.background span:nth-child(2) {
-    color: #ff7b00;
-    top: 87%;
-    left: 76%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 25vw -6vh;
-    box-shadow: -40vmin 0 5.449537494383477vmin currentColor;
-}
-.background span:nth-child(3) {
-    color: #ff7b00;
-    top: 21%;
-    left: 45%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 18vw 1vh;
-    box-shadow: -40vmin 0 5.774503424070421vmin currentColor;
-}
-.background span:nth-child(4) {
-    color: #ff7b00;
-    top: 42%;
-    left: 65%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 14vw 16vh;
-    box-shadow: 40vmin 0 5.9709073241269675vmin currentColor;
-}
-.background span:nth-child(5) {
-    color: #ff7b00;
-    top: 39%;
-    left: 42%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 20vw 13vh;
-    box-shadow: 40vmin 0 5.5342059939114465vmin currentColor;
-}
-.background span:nth-child(6) {
-    color: #ff7b00;
-    top: 89%;
-    left: 98%;
-    animation-duration: 6s;
-    animation-delay: -1s;
-    transform-origin: 23vw 16vh;
-    box-shadow: -40vmin 0 5.251088188530212vmin currentColor;
-}
 
 footer {
     background-color: rgba(255, 255, 255, 0.1);
@@ -206,6 +120,7 @@ footer {
 
 .article:hover {
     transform: scale(1.02);
+    background: #d7cff4;
 }
 
 .article h2 {
@@ -216,11 +131,11 @@ footer {
 
 .article p {
     font-size: 16px;
-    color: #555;
+    color: #353434;
 }
 
 .article em {
-    color: #999;
+    color: #5a5a5a;
     font-style: italic;
 }
 
@@ -231,29 +146,485 @@ footer {
 }
 
 /* Background animé */
+@keyframes move {
+    100% {
+        transform: translate3d(0, 0, 1px) rotate(360deg);
+    }
+}
+
 .background {
-    position: absolute;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
+    background: #2a0060;
     overflow: hidden;
+    z-index: -1;
 }
 
 .background span {
+    width: 4vmin;
+    height: 4vmin;
+    border-radius: 4vmin;
+    backface-visibility: hidden;
     position: absolute;
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.1);
-    animation: move 20s infinite ease-in-out;
-    border-radius: 50%;
+    animation: move;
+    animation-duration: 5;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
-/* Tu peux personnaliser les span comme tu veux */
-@keyframes move {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-1000px); }
+
+.background span:nth-child(0) {
+    color: #ff9500;
+    top: 75%;
+    left: 98%;
+    animation-duration: 438s;
+    animation-delay: -390s;
+    transform-origin: 22vw -1vh;
+    box-shadow: -8vmin 0 1.3561125770029103vmin currentColor;
+}
+.background span:nth-child(1) {
+    color: #ff9500;
+    top: 58%;
+    left: 15%;
+    animation-duration: 173s;
+    animation-delay: -73s;
+    transform-origin: 15vw -21vh;
+    box-shadow: 8vmin 0 1.7952246758998183vmin currentColor;
+}
+.background span:nth-child(2) {
+    color: #ff9500;
+    top: 60%;
+    left: 59%;
+    animation-duration: 59s;
+    animation-delay: -274s;
+    transform-origin: 24vw -1vh;
+    box-shadow: -8vmin 0 1.0176172904842253vmin currentColor;
+}
+.background span:nth-child(3) {
+    color: #ff9500;
+    top: 19%;
+    left: 22%;
+    animation-duration: 375s;
+    animation-delay: -317s;
+    transform-origin: -10vw 11vh;
+    box-shadow: -8vmin 0 1.3811707018909916vmin currentColor;
+}
+.background span:nth-child(4) {
+    color: #ff9500;
+    top: 69%;
+    left: 33%;
+    animation-duration: 427s;
+    animation-delay: -330s;
+    transform-origin: -4vw 21vh;
+    box-shadow: -8vmin 0 1.6995612620747118vmin currentColor;
+}
+.background span:nth-child(5) {
+    color: #ff9500;
+    top: 45%;
+    left: 55%;
+    animation-duration: 450s;
+    animation-delay: -2s;
+    transform-origin: 10vw 8vh;
+    box-shadow: 8vmin 0 1.1226224941373013vmin currentColor;
+}
+.background span:nth-child(6) {
+    color: #ff9500;
+    top: 88%;
+    left: 65%;
+    animation-duration: 122s;
+    animation-delay: -131s;
+    transform-origin: -13vw -15vh;
+    box-shadow: 8vmin 0 1.5341207395520275vmin currentColor;
+}
+.background span:nth-child(7) {
+    color: #ff9500;
+    top: 38%;
+    left: 83%;
+    animation-duration: 44s;
+    animation-delay: -129s;
+    transform-origin: -16vw 9vh;
+    box-shadow: 8vmin 0 1.603304756701318vmin currentColor;
+}
+.background span:nth-child(8) {
+    color: #ff9500;
+    top: 71%;
+    left: 91%;
+    animation-duration: 55s;
+    animation-delay: -194s;
+    transform-origin: -16vw 20vh;
+    box-shadow: -8vmin 0 1.5967814117408659vmin currentColor;
+}
+.background span:nth-child(9) {
+    color: #ff9500;
+    top: 19%;
+    left: 65%;
+    animation-duration: 64s;
+    animation-delay: -106s;
+    transform-origin: 20vw -24vh;
+    box-shadow: 8vmin 0 1.8682397889742055vmin currentColor;
+}
+.background span:nth-child(10) {
+    color: #ff9500;
+    top: 73%;
+    left: 21%;
+    animation-duration: 435s;
+    animation-delay: -403s;
+    transform-origin: -20vw -20vh;
+    box-shadow: 8vmin 0 1.232538489277799vmin currentColor;
+}
+.background span:nth-child(11) {
+    color: #ff9500;
+    top: 40%;
+    left: 83%;
+    animation-duration: 360s;
+    animation-delay: -274s;
+    transform-origin: 4vw 20vh;
+    box-shadow: -8vmin 0 1.9008657446347133vmin currentColor;
+}
+.background span:nth-child(12) {
+    color: #ff9500;
+    top: 79%;
+    left: 36%;
+    animation-duration: 215s;
+    animation-delay: -300s;
+    transform-origin: 23vw -5vh;
+    box-shadow: 8vmin 0 1.9650240409491357vmin currentColor;
+}
+.background span:nth-child(13) {
+    color: #ff9500;
+    top: 51%;
+    left: 91%;
+    animation-duration: 282s;
+    animation-delay: -216s;
+    transform-origin: 20vw 7vh;
+    box-shadow: 8vmin 0 1.5772173189633987vmin currentColor;
+}
+.background span:nth-child(14) {
+    color: #ff9500;
+    top: 88%;
+    left: 42%;
+    animation-duration: 26s;
+    animation-delay: -63s;
+    transform-origin: -5vw -19vh;
+    box-shadow: -8vmin 0 1.2472271052037762vmin currentColor;
+}
+.background span:nth-child(15) {
+    color: #ff9500;
+    top: 46%;
+    left: 53%;
+    animation-duration: 148s;
+    animation-delay: -228s;
+    transform-origin: -22vw -12vh;
+    box-shadow: -8vmin 0 1.4299566204542398vmin currentColor;
+}
+.background span:nth-child(16) {
+    color: #ff9500;
+    top: 4%;
+    left: 83%;
+    animation-duration: 376s;
+    animation-delay: -312s;
+    transform-origin: -20vw 24vh;
+    box-shadow: -8vmin 0 1.0944458221256692vmin currentColor;
+}
+.background span:nth-child(17) {
+    color: #ff9500;
+    top: 20%;
+    left: 77%;
+    animation-duration: 259s;
+    animation-delay: -175s;
+    transform-origin: -4vw 21vh;
+    box-shadow: -8vmin 0 1.614158042055992vmin currentColor;
+}
+.background span:nth-child(18) {
+    color: #ff9500;
+    top: 30%;
+    left: 83%;
+    animation-duration: 179s;
+    animation-delay: -184s;
+    transform-origin: 25vw 14vh;
+    box-shadow: 8vmin 0 1.525996296876545vmin currentColor;
+}
+.background span:nth-child(19) {
+    color: #ff9500;
+    top: 82%;
+    left: 84%;
+    animation-duration: 208s;
+    animation-delay: -302s;
+    transform-origin: -2vw 12vh;
+    box-shadow: 8vmin 0 1.4467770735911218vmin currentColor;
+}
+.background span:nth-child(20) {
+    color: #ff9500;
+    top: 73%;
+    left: 50%;
+    animation-duration: 312s;
+    animation-delay: -360s;
+    transform-origin: 15vw -23vh;
+    box-shadow: 8vmin 0 1.8633964154463314vmin currentColor;
+}
+.background span:nth-child(21) {
+    color: #ff9500;
+    top: 20%;
+    left: 92%;
+    animation-duration: 18s;
+    animation-delay: -241s;
+    transform-origin: 25vw 19vh;
+    box-shadow: 8vmin 0 1.4184559931397855vmin currentColor;
+}
+.background span:nth-child(22) {
+    color: #ff9500;
+    top: 30%;
+    left: 64%;
+    animation-duration: 35s;
+    animation-delay: -327s;
+    transform-origin: 0vw -12vh;
+    box-shadow: -8vmin 0 1.1616869084245411vmin currentColor;
+}
+.background span:nth-child(23) {
+    color: #ff9500;
+    top: 78%;
+    left: 5%;
+    animation-duration: 119s;
+    animation-delay: -285s;
+    transform-origin: 9vw -7vh;
+    box-shadow: 8vmin 0 1.163636785528794vmin currentColor;
+}
+.background span:nth-child(24) {
+    color: #ff9500;
+    top: 83%;
+    left: 25%;
+    animation-duration: 213s;
+    animation-delay: -187s;
+    transform-origin: -21vw -7vh;
+    box-shadow: -8vmin 0 1.7934356346254339vmin currentColor;
+}
+.background span:nth-child(25) {
+    color: #ff9500;
+    top: 19%;
+    left: 99%;
+    animation-duration: 280s;
+    animation-delay: -146s;
+    transform-origin: -15vw -9vh;
+    box-shadow: -8vmin 0 1.4916912460671357vmin currentColor;
+}
+.background span:nth-child(26) {
+    color: #ff9500;
+    top: 85%;
+    left: 88%;
+    animation-duration: 211s;
+    animation-delay: -218s;
+    transform-origin: -15vw -16vh;
+    box-shadow: 8vmin 0 1.1771819782373298vmin currentColor;
+}
+.background span:nth-child(27) {
+    color: #ff9500;
+    top: 24%;
+    left: 80%;
+    animation-duration: 74s;
+    animation-delay: -404s;
+    transform-origin: 1vw -13vh;
+    box-shadow: 8vmin 0 1.0853569120450708vmin currentColor;
+}
+.background span:nth-child(28) {
+    color: #ff9500;
+    top: 74%;
+    left: 39%;
+    animation-duration: 167s;
+    animation-delay: -353s;
+    transform-origin: -19vw 20vh;
+    box-shadow: 8vmin 0 1.186701755276106vmin currentColor;
+}
+.background span:nth-child(29) {
+    color: #ff9500;
+    top: 14%;
+    left: 43%;
+    animation-duration: 433s;
+    animation-delay: -55s;
+    transform-origin: 22vw 16vh;
+    box-shadow: -8vmin 0 1.595246402107865vmin currentColor;
+}
+.background span:nth-child(30) {
+    color: #ff9500;
+    top: 63%;
+    left: 28%;
+    animation-duration: 167s;
+    animation-delay: -48s;
+    transform-origin: -2vw 21vh;
+    box-shadow: -8vmin 0 1.7011485296790991vmin currentColor;
+}
+.background span:nth-child(31) {
+    color: #ff9500;
+    top: 82%;
+    left: 2%;
+    animation-duration: 80s;
+    animation-delay: -398s;
+    transform-origin: 14vw 0vh;
+    box-shadow: 8vmin 0 1.6961051273651762vmin currentColor;
+}
+.background span:nth-child(32) {
+    color: #ff9500;
+    top: 77%;
+    left: 89%;
+    animation-duration: 95s;
+    animation-delay: -404s;
+    transform-origin: 12vw -2vh;
+    box-shadow: 8vmin 0 1.755940560364865vmin currentColor;
+}
+.background span:nth-child(33) {
+    color: #ff9500;
+    top: 30%;
+    left: 62%;
+    animation-duration: 112s;
+    animation-delay: -112s;
+    transform-origin: -23vw -16vh;
+    box-shadow: 8vmin 0 1.3067485566241648vmin currentColor;
+}
+.background span:nth-child(34) {
+    color: #ff9500;
+    top: 98%;
+    left: 74%;
+    animation-duration: 124s;
+    animation-delay: -264s;
+    transform-origin: 5vw -19vh;
+    box-shadow: -8vmin 0 1.4330525297011798vmin currentColor;
+}
+.background span:nth-child(35) {
+    color: #ff9500;
+    top: 60%;
+    left: 43%;
+    animation-duration: 356s;
+    animation-delay: -143s;
+    transform-origin: -16vw 8vh;
+    box-shadow: -8vmin 0 1.3335382754563743vmin currentColor;
+}
+.background span:nth-child(36) {
+    color: #ff9500;
+    top: 6%;
+    left: 50%;
+    animation-duration: 243s;
+    animation-delay: -319s;
+    transform-origin: 5vw 9vh;
+    box-shadow: -8vmin 0 1.5764113275276006vmin currentColor;
+}
+.background span:nth-child(37) {
+    color: #ff9500;
+    top: 86%;
+    left: 61%;
+    animation-duration: 313s;
+    animation-delay: -430s;
+    transform-origin: -3vw 17vh;
+    box-shadow: -8vmin 0 1.252496479002691vmin currentColor;
+}
+.background span:nth-child(38) {
+    color: #ff9500;
+    top: 25%;
+    left: 79%;
+    animation-duration: 365s;
+    animation-delay: -190s;
+    transform-origin: 7vw -13vh;
+    box-shadow: -8vmin 0 1.6727776786462005vmin currentColor;
+}
+.background span:nth-child(39) {
+    color: #ff9500;
+    top: 80%;
+    left: 75%;
+    animation-duration: 163s;
+    animation-delay: -270s;
+    transform-origin: 11vw -1vh;
+    box-shadow: -8vmin 0 1.514864003961162vmin currentColor;
+}
+.background span:nth-child(40) {
+    color: #ff9500;
+    top: 66%;
+    left: 24%;
+    animation-duration: 247s;
+    animation-delay: -354s;
+    transform-origin: -7vw 15vh;
+    box-shadow: 8vmin 0 1.6040988012020516vmin currentColor;
+}
+.background span:nth-child(41) {
+    color: #ff9500;
+    top: 61%;
+    left: 65%;
+    animation-duration: 35s;
+    animation-delay: -410s;
+    transform-origin: -2vw -15vh;
+    box-shadow: 8vmin 0 1.7393305300529884vmin currentColor;
+}
+.background span:nth-child(42) {
+    color: #ff9500;
+    top: 43%;
+    left: 18%;
+    animation-duration: 268s;
+    animation-delay: -448s;
+    transform-origin: -1vw 7vh;
+    box-shadow: 8vmin 0 1.9111459323029847vmin currentColor;
+}
+.background span:nth-child(43) {
+    color: #ff9500;
+    top: 80%;
+    left: 75%;
+    animation-duration: 408s;
+    animation-delay: -255s;
+    transform-origin: -5vw 1vh;
+    box-shadow: 8vmin 0 1.0088851320580965vmin currentColor;
+}
+.background span:nth-child(44) {
+    color: #ff9500;
+    top: 80%;
+    left: 19%;
+    animation-duration: 452s;
+    animation-delay: -182s;
+    transform-origin: 14vw 7vh;
+    box-shadow: -8vmin 0 1.8935257818427476vmin currentColor;
+}
+.background span:nth-child(45) {
+    color: #ff9500;
+    top: 34%;
+    left: 19%;
+    animation-duration: 247s;
+    animation-delay: -28s;
+    transform-origin: 15vw 4vh;
+    box-shadow: 8vmin 0 1.8460756002795267vmin currentColor;
+}
+.background span:nth-child(46) {
+    color: #ff9500;
+    top: 46%;
+    left: 35%;
+    animation-duration: 36s;
+    animation-delay: -369s;
+    transform-origin: 6vw -13vh;
+    box-shadow: 8vmin 0 1.259958732165287vmin currentColor;
+}
+.background span:nth-child(47) {
+    color: #ff9500;
+    top: 79%;
+    left: 8%;
+    animation-duration: 255s;
+    animation-delay: -286s;
+    transform-origin: -6vw 12vh;
+    box-shadow: -8vmin 0 1.868356017226807vmin currentColor;
+}
+.background span:nth-child(48) {
+    color: #ff9500;
+    top: 99%;
+    left: 82%;
+    animation-duration: 228s;
+    animation-delay: -345s;
+    transform-origin: 6vw 17vh;
+    box-shadow: 8vmin 0 1.1074235825856784vmin currentColor;
+}
+.background span:nth-child(49) {
+    color: #ff9500;
+    top: 77%;
+    left: 49%;
+    animation-duration: 72s;
+    animation-delay: -86s;
+    transform-origin: -6vw -2vh;
+    box-shadow: -8vmin 0 1.3757459466563966vmin currentColor;
 }
 
 
@@ -268,4 +639,91 @@ h3 {
     padding-top: 30px;
     font-size: 2em;
     color: white;
+}
+
+p {
+    font-size: 1em;
+    color: white;
+    padding-top: 50px;
+
+}
+
+.no-article {
+    width: 190px;
+    height: 254px;
+    border-radius: 1rem;
+    background-color: #4158D0;
+    background-image: linear-gradient(43deg, #7500ea 0%, #7a1d73 46%, #ff6e00 100%);
+    box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 
+    0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset,
+    rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, 
+    rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, 
+    rgba(0, 0, 0, 0.09) 0px 32px 16px;
+    padding: 50px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.filter-form {
+    margin: 20px;
+    text-align: center;
+}
+
+.filter-form label {
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+
+.filter-form select {
+ padding: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ff6e00;
+}
+
+.filtre:hover {
+    background-color: #ff9b33;
+}
+
+label {
+    color: white;
+
+}
+
+.filtre {
+    background-color: #ffffff00;
+    color: #fff;
+    width: 8.5em;
+    height: 2.9em;
+    border: #ff6e00 0.2em solid;
+    border-radius: 11px;
+    text-align: right;
+    transition: all 0.6s ease;
+}
+
+.filtre:hover {
+    background-color: #ff6e00;
+    cursor: pointer;
+}
+
+.filtre svg {
+    width: 1.6em;
+    margin: -1.3em 0.6em 1em;
+    position: absolute;
+    display: flex;
+    transition: all 0.6s ease;
+}
+
+.filtre:hover svg {
+    transform: translateX(5px);
+}
+.text {
+    margin: 0 1.4em
+}
+select {
+    padding: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ff6e00;
 }
