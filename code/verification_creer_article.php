@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!empty($_POST['titre']) && !empty($_POST['contenue']) && !empty($_POST['categories'])) {
         $titre = trim($_POST['titre']);
         $contenue = trim($_POST['contenue']);
-        $description= trim($_POST['description']);
+        $description = trim($_POST['description']);
         $user_id = $_SESSION['user_id'];
         $categories = $_POST['categories']; // Tableau des catégories sélectionnées
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             // Insertion de l'article dans la table 'article'
             $insertArticleQuery = $conn->prepare("INSERT INTO article (titre, contenue, user_id, description) VALUES (:titre, :contenue, :user_id, :description)");
             $insertArticleQuery->bindParam(':titre', $titre);
-            $insertArticleQuery->bindParam(':contenu', $contenu);
+            $insertArticleQuery->bindParam(':contenue', $contenue);
             $insertArticleQuery->bindParam(':user_id', $user_id);
             $insertArticleQuery->bindParam(':description', $description);
             $insertArticleQuery->execute();
@@ -43,10 +43,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             // Récupérer l'ID de l'article nouvellement créé
             $article_id = $conn->lastInsertId();
 
-            // Insertion des catégories associées dans la table 'article_categorie'
+            // Préparation pour insérer des liens dans 'article_categorie'
             $insertCategorieQuery = $conn->prepare("INSERT INTO article_categorie (article_id, categorie_id) VALUES (:article_id, :categorie_id)");
 
-            foreach ($categories as $categorie_id) {
+            foreach ($categories as $categorie_nom) {
+                // Vérifier si la catégorie existe déjà
+                $checkCategorieQuery = $conn->prepare("SELECT id FROM categorie WHERE nom = :nom");
+                $checkCategorieQuery->bindParam(':nom', $categorie_nom);
+                $checkCategorieQuery->execute();
+                $existingCategorie = $checkCategorieQuery->fetch(PDO::FETCH_ASSOC);
+
+                if ($existingCategorie) {
+                    // Si la catégorie existe, obtenir son ID
+                    $categorie_id = $existingCategorie['id'];
+                } else {
+                    // Si la catégorie n'existe pas, l'ajouter à la table 'categorie'
+                    $insertNewCategorieQuery = $conn->prepare("INSERT INTO categorie (nom) VALUES (:nom)");
+                    $insertNewCategorieQuery->bindParam(':nom', $categorie_nom);
+                    $insertNewCategorieQuery->execute();
+
+                    // Récupérer l'ID de la nouvelle catégorie
+                    $categorie_id = $conn->lastInsertId();
+                }
+
+                // Ajouter l'association dans la table 'article_categorie'
                 $insertCategorieQuery->bindParam(':article_id', $article_id);
                 $insertCategorieQuery->bindParam(':categorie_id', $categorie_id);
                 $insertCategorieQuery->execute();

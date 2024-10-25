@@ -45,7 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
         } else {
             // Si l'utilisateur n'existe pas, on le crée
-            $pseudo = "GuerrierZ"; // Pseudo par défaut
+            // Extraction de la partie avant le '@' de l'email comme pseudo
+            $pseudo = explode('@', $email)[0];
             $hashedMdp = password_hash($mdp, PASSWORD_BCRYPT); // Hachage du mot de passe
 
             // Insertion du nouvel utilisateur
