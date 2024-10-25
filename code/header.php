@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,15 +12,19 @@
 <header>
     <nav>
         <ul>
-            <li><a href="accueil.php"></a> <img src="/tp_php/image/logo.png" alt="Logo du site" width="100" height="100"></li>
+            <li><a href="accueil.php"><img src="/tp_php/image/logo.png" alt="Logo du site" width="100" height="100"></a></li>
             <li><a href="accueil.php" class="link">Accueil</a></li>
-            <li><a href="articles.php"class="link">Articles</a></li>
-            <li><a href="creer_article.php"class="link">Créer votre article</a></li>
-            <li><a href="login.php"class="link">Connexion</a></li>
+            <li><a href="articles.php" class="link">Articles</a></li>
+            <li><a href="creer_article.php" class="link">Créer votre article</a></li>
+
+            <?php if (isset($_SESSION['pseudo'])): ?>
+                <li><a href="logout.php" class="link">Déconnexion</a></li>
+                <li><h4><?php echo htmlspecialchars($_SESSION['pseudo']); ?></h4></li>
+            <?php else: ?>
+                <li><a href="login.php" class="link">Connexion</a></li>
+            <?php endif; ?>
         </ul>
     </nav>
 </header>
-
-
-
-
+</body>
+</html>

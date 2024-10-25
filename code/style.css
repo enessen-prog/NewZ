@@ -39,7 +39,7 @@ nav ul {
 }
 
 nav li {
-    margin: 0 15px;
+    margin: 0 35px;
 }
 
 nav a {
@@ -726,4 +726,10 @@ select {
     font-size: 16px;
     border-radius: 5px;
     border: 1px solid #ff6e00;
+}
+
+h4 {
+    color: #ff6d00;
+    font-size: 20px;
+    font-style: italic;
 }
