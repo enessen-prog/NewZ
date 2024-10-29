@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             foreach ($categories as $categorie_nom) {
                 // Vérifier si la catégorie existe déjà
-                $checkCategorieQuery = $conn->prepare("SELECT id FROM categorie WHERE nom = :nom");
+                $checkCategorieQuery = $conn->prepare("SELECT categorie_id FROM categorie WHERE nom = :nom");
                 $checkCategorieQuery->bindParam(':nom', $categorie_nom);
                 $checkCategorieQuery->execute();
                 $existingCategorie = $checkCategorieQuery->fetch(PDO::FETCH_ASSOC);
