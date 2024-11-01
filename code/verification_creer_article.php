@@ -31,15 +31,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $contenue = trim($_POST['contenue']);
         $description = trim($_POST['description']);
         $user_id = $_SESSION['user_id'];
+        $pseudo = $_SESSION['pseudo']; // Récupérer le pseudo de l'utilisateur
         $categories = $_POST['categories']; // Tableau des catégories sélectionnées
 
         try {
             // Insertion de l'article dans la table 'article'
-            $insertArticleQuery = $conn->prepare("INSERT INTO article (titre, contenue, user_id, description) VALUES (:titre, :contenue, :user_id, :description)");
+            $insertArticleQuery = $conn->prepare("INSERT INTO article (titre, contenue, user_id, pseudo, description, categorie) VALUES (:titre, :contenue, :user_id, :pseudo, :description, :categorie)");
             $insertArticleQuery->bindParam(':titre', $titre);
             $insertArticleQuery->bindParam(':contenue', $contenue);
             $insertArticleQuery->bindParam(':user_id', $user_id);
+            $insertArticleQuery->bindParam(':pseudo', $pseudo); // Lier le pseudo
             $insertArticleQuery->bindParam(':description', $description);
+            $insertArticleQuery->bindParam(':categorie', $categorie);
+
+
             $insertArticleQuery->execute();
 
             // Récupérer l'ID de l'article nouvellement créé
@@ -57,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 if ($existingCategorie) {
                     // Si la catégorie existe, obtenir son ID
-                    $categorie_id = $existingCategorie['id'];
+                    $categorie_id = $existingCategorie['categorie_id'];
                 } else {
                     // Si la catégorie n'existe pas, l'ajouter à la table 'categorie'
                     $insertNewCategorieQuery = $conn->prepare("INSERT INTO categorie (nom) VALUES (:nom)");

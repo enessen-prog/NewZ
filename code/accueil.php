@@ -130,7 +130,7 @@
                 echo "<div class='article'>";
                 echo "<h2>" . htmlspecialchars($row['titre']) . "</h2>";
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
-                echo "<p><em>" . htmlspecialchars($row['pseudo']) . "</em></p>";
+                echo "<p>" . htmlspecialchars($row['pseudo']) . "</p>";
                 echo "</div>";
             }
         } else {
@@ -143,16 +143,6 @@
         $conn->close();
         ?>
     </div>
-    <?php
-    session_start();
-    if (!empty($_SESSION['successMessage'])) : ?>
-        <div style="color: green;">
-            <?php
-            echo $_SESSION['successMessage'];
-            unset($_SESSION['successMessage']); // Supprime le message après l'affichage
-            ?>
-        </div>
-    <?php endif; ?>
 
 
 </main>
