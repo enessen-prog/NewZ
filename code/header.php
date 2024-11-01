@@ -16,10 +16,15 @@ session_start();
             <li><a href="accueil.php" class="link">Accueil</a></li>
             <li><a href="articles.php" class="link">Articles</a></li>
             <li><a href="creer_article.php" class="link">Créer votre article</a></li>
-
+            <!-- Lien spécial pour l'administrateur -->
+            <?php if (isset($_SESSION['admin']) && $_SESSION['admin'] == 1): ?>
+                <li><a href="../admin/categorie.php" class="link">Gérer les catégories</a></li>
+            <?php endif; ?>
             <?php if (isset($_SESSION['pseudo'])): ?>
                 <li><a href="logout.php" class="link">Déconnexion</a></li>
                 <li><h4><?php echo htmlspecialchars($_SESSION['pseudo']); ?></h4></li>
+
+
             <?php else: ?>
                 <li><a href="login.php" class="link">Connexion</a></li>
             <?php endif; ?>
