@@ -1,3 +1,8 @@
+<?php include "header.php"; ?>
+<?php
+session_start();
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,6 +18,7 @@
             <?php echo $errorMessage; ?>
         </div>
     <?php endif; ?>
+
 
     <label for="titre">Titre de l'article :</label>
     <input type="text" id="titre" name="titre" required>
@@ -37,7 +43,10 @@
     </select>
 
     <input type="submit" value="Créer l'article">
+
 </form>
 </body>
 </html>
+<?php include 'footer.php'; ?>
+
 

@@ -12,7 +12,9 @@ try {
     $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
+    $_SESSION['errorMessage'] = "Erreur de connexion : " . $e->getMessage();
+    header('Location: creer_article.php');
+    exit;
 }
 
 // Vérification si l'utilisateur est connecté
@@ -48,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             foreach ($categories as $categorie_nom) {
                 // Vérifier si la catégorie existe déjà
-                $checkCategorieQuery = $conn->prepare("SELECT id FROM categorie WHERE nom = :nom");
+                $checkCategorieQuery = $conn->prepare("SELECT categorie_id FROM categorie WHERE nom = :nom");
                 $checkCategorieQuery->bindParam(':nom', $categorie_nom);
                 $checkCategorieQuery->execute();
                 $existingCategorie = $checkCategorieQuery->fetch(PDO::FETCH_ASSOC);
@@ -72,16 +74,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $insertCategorieQuery->execute();
             }
 
-            // Redirection vers la page d'accueil avec succès
-            header('Location: accueil.php?success=article_created');
+            // Définir un message de succès en session
+            $_SESSION['successMessage'] = "L'article a été créé avec succès.";
+
+            // Rediriger vers accueil.php
+            header('Location: accueil.php');
             exit;
 
         } catch (PDOException $e) {
-            $errorMessage = "Erreur lors de la création de l'article : " . $e->getMessage();
+            $_SESSION['errorMessage'] = "Erreur lors de la création de l'article : " . $e->getMessage();
+            header('Location: creer_article.php');
+            exit;
         }
 
     } else {
-        $errorMessage = "Veuillez remplir tous les champs et sélectionner au moins une catégorie.";
+        $_SESSION['errorMessage'] = "Veuillez remplir tous les champs et sélectionner au moins une catégorie.";
+        header('Location: creer_article.php');
+        exit;
     }
 } else {
     header('Location: creer_article.php');

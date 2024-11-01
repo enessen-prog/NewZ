@@ -20,8 +20,6 @@
 <body>
 
 <main>
-    <!-- Exemple de CSS animation -->
-    <div class="cssanimation effect3d"></div>
 
     <!-- Background avec des éléments stylisés -->
     <div class="background">
@@ -117,16 +115,18 @@
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
-            // Boucle pour afficher chaque article
             while($row = $result->fetch_assoc()) {
                 echo "<div class='article'>";
-                echo "<h2>Titre: " . htmlspecialchars($row['titre']) . "</h2>";
-                echo "<p>Description: " . htmlspecialchars($row['description']) . "</p>";
-                echo "<p><em>Par: " . htmlspecialchars($row['pseudo']) . "</em></p>";
+                echo "<h2>" . htmlspecialchars($row['titre']) . "</h2>";
+                echo "<p>" . htmlspecialchars($row['description']) . "</p>";
+                echo "<p><em>" . htmlspecialchars($row['pseudo']) . "</em></p>";
                 echo "</div>";
             }
         } else {
-            echo "<p>Aucun article disponible pour le moment.</p>";
+            // Message si aucun article ne correspond au filtre
+            echo "<div class='no-article'>";
+            echo "<p>Aucun article disponible pour ce filtre. Revenez plus tard pour découvrir de nouveaux articles !</p>";
+            echo "</div>";
         }
 
         $conn->close();

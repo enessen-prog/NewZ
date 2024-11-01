@@ -143,6 +143,16 @@
         $conn->close();
         ?>
     </div>
+    <?php
+    session_start();
+    if (!empty($_SESSION['successMessage'])) : ?>
+        <div style="color: green;">
+            <?php
+            echo $_SESSION['successMessage'];
+            unset($_SESSION['successMessage']); // Supprime le message après l'affichage
+            ?>
+        </div>
+    <?php endif; ?>
 
 
 </main>
