@@ -130,7 +130,7 @@
                 echo "<div class='article'>";
                 echo "<h2>" . htmlspecialchars($row['titre']) . "</h2>";
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
-                echo "<p><em>" . htmlspecialchars($row['pseudo']) . "</em></p>";
+                echo "<p>" . htmlspecialchars($row['pseudo']) . "</p>";
                 echo "</div>";
             }
         } else {

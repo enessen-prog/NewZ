@@ -38,13 +38,25 @@ if (isset($_POST['editCategory']) && !empty($_POST['nom']) && !empty($_POST['id'
     $_SESSION['successMessage'] = "Catégorie modifiée avec succès.";
 }
 
-// Supprimer une catégorie
+// Supprimer une catégorie uniquement si elle n'est pas liée à des articles
 if (isset($_POST['deleteCategory']) && !empty($_POST['id'])) {
     $id = $_POST['id'];
-    $deleteQuery = $conn->prepare("DELETE FROM categorie WHERE categorie_id = :id");
-    $deleteQuery->bindParam(':id', $id);
-    $deleteQuery->execute();
-    $_SESSION['successMessage'] = "Catégorie supprimée avec succès.";
+
+    // Vérifier si la catégorie est liée à des articles
+    $checkLinkedQuery = $conn->prepare("SELECT COUNT(*) FROM article_categorie WHERE categorie_id = :id");
+    $checkLinkedQuery->bindParam(':id', $id);
+    $checkLinkedQuery->execute();
+    $isLinked = $checkLinkedQuery->fetchColumn();
+
+    if ($isLinked > 0) {
+        $_SESSION['errorMessage'] = "Impossible de supprimer cette catégorie car elle est associée à des articles.";
+    } else {
+        // Supprimer la catégorie si elle n'est pas liée
+        $deleteQuery = $conn->prepare("DELETE FROM categorie WHERE categorie_id = :id");
+        $deleteQuery->bindParam(':id', $id);
+        $deleteQuery->execute();
+        $_SESSION['successMessage'] = "Catégorie supprimée avec succès.";
+    }
 }
 
 // Redirection vers la page des catégories
