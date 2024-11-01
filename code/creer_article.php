@@ -1,7 +1,3 @@
-<?php include "header.php"; ?>
-<?php
-
-?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -18,7 +14,6 @@
         </div>
     <?php endif; ?>
 
-
     <label for="titre">Titre de l'article :</label>
     <input type="text" id="titre" name="titre" required>
 
@@ -30,22 +25,17 @@
 
     <label for="categories">Catégories :</label>
     <select id="categories" name="categories[]" multiple required>
-        <!-- Remplir dynamiquement les options de catégories depuis la base de données -->
         <?php
         // Connexion à la base de données pour récupérer les catégories
         $conn = new PDO("mysql:host=localhost;dbname=newz;charset=utf8", "root", "");
         $categories = $conn->query("SELECT * FROM categorie")->fetchAll(PDO::FETCH_ASSOC);
         foreach ($categories as $categorie) {
-            echo '<option value="' . $categorie['id'] . '">' . $categorie['nom'] . '</option>';
+            echo '<option value="' . $categorie['categorie_id'] . '">' . htmlspecialchars($categorie['nom']) . '</option>';
         }
         ?>
     </select>
 
     <input type="submit" value="Créer l'article">
-
 </form>
 </body>
 </html>
-<?php include 'footer.php'; ?>
-
-
