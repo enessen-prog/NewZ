@@ -1,0 +1,142 @@
+/* Style global */
+html, body {
+    height: 100%; /* S'assure que le corps et l'élément html occupent toute la hauteur */
+    margin: 0; /* Supprime les marges par défaut */
+    padding: 0; /* Supprime le remplissage par défaut */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url("../image/fondlogin.jpg") no-repeat center center fixed;
+    background-size: cover; /* Couvre l'intégralité de l'élément */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 70px auto;
+    width: 500px;
+    height: 700px;
+    padding: 35px;
+    background-color: transparent;
+    border-radius: 10px;
+    border : 2px solid white;
+    backdrop-filter: blur(15px);
+}
+
+/* En-tête principal */
+h1 {
+    font-size: 2em;
+    margin: 20px 0;
+    color: #ffffff;
+}
+
+/* Messages de succès et d'erreur */
+div {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    width: 300px;
+    text-align: center;
+}
+
+div[style*="color: red"] {
+    background-color: #ffe5e5;
+    color: #e74c3c;
+}
+
+div[style*="color: green"] {
+    background-color: #e9f7ef;
+    color: #2ecc71;
+}
+
+/* Formulaire d'ajout de catégorie */
+form {
+    margin-bottom: 20px;
+}
+
+form input[type="text"] {
+    width: 200px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+form button {
+    padding: 8px 12px;
+    background-color: #4a90e2;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+form button:hover {
+    background-color: #357ab8;
+}
+
+/* Liste des catégories */
+h2 {
+    font-size: 1.5em;
+    color: #4a90e2;
+    margin-top: 30px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+    max-width: 400px;
+}
+
+ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #c8c8c8;
+    margin: 5px 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+ul li input[type="text"] {
+    width: 60%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+ul li form {
+    display: inline;
+    margin: 0;
+}
+
+ul li form button {
+    padding: 6px 8px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+/* Boutons de modification et suppression */
+ul li form button[name="editCategory"] {
+    background-color: #4a90e2;
+    color: white;
+}
+
+ul li form button[name="editCategory"]:hover {
+    background-color: #357ab8;
+}
+
+ul li form button[name="deleteCategory"] {
+    background-color: #e74c3c;
+    color: white;
+}
+
+ul li form button[name="deleteCategory"]:hover {
+    background-color: #c0392b;
+}

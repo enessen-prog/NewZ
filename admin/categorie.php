@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 $errorMessage = $successMessage = "";
@@ -23,13 +22,15 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Gestion des catégories</title>
+    <link rel="stylesheet" type="text/css" href="categorie.css">
+
 </head>
 <body>
+<a href="../code/accueil.php"><img src="/tp_php/image/logo.png" alt="Logo du site" width="200" height="200"></a>
+
 <h1>Gestion des catégories</h1>
 
 <!-- Affichage des messages d'erreur et de succès -->
