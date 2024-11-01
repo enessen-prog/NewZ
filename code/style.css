@@ -735,21 +735,17 @@ h4 {
     font-size: 20px;
     font-style: italic;
 }
-
-
-/* Style des champs de saisie */
 label {
     font-weight: bold;
     color: #555;
     display: block;
-    text-align: center; /* Centre le texte */
-    margin :20px;
+
 }
 
 input[type="text"],
 textarea,
 select {
-    width: 100%;
+    width: 20%;
     padding: 10px;
     margin-top: 5px;
     border: 1px solid #ddd;
@@ -763,12 +759,10 @@ textarea {
     height: 100px;
 }
 
-/* Style du message d'erreur */
 div[style="color: red;"] {
     color: #ff4d4d;
     background-color: #ffe6e6;
     border: 1px solid #ffcccc;
-    padding: 10px;
     border-radius: 4px;
     margin-bottom: 15px;
     text-align: center;
@@ -784,7 +778,8 @@ input[type="submit"] {
     cursor: pointer;
     font-size: 16px;
     margin-top: 20px;
-    width: 100%;
+    width: 20%;
+
 }
 
 input[type="submit"]:hover {

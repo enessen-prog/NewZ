@@ -83,7 +83,7 @@
             <option value="1">Arc Saiyan</option>
             <option value="2">Arc Namek</option>
             <option value="3">Arc Android</option>
-            <option value="4">Arc Majin</option>
+            <option value="4">Arc Buu</option>
         </select>
         <button class="filtre" type="submit">
             <div class="text">
