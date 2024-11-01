@@ -6,7 +6,7 @@
 </head>
 <body>
 <form action="verification_creer_article.php" method="POST">
-    <h2>Créer un article</h2>
+    <h3>Créer un article</h3>
 
     <?php if (!empty($errorMessage)) : ?>
         <div style="color: red;">
@@ -14,16 +14,16 @@
         </div>
     <?php endif; ?>
 
-    <label for="titre">Titre de l'article :</label>
+    <label for="titre"><h4>Titre de l'article :</h4></label>
     <input type="text" id="titre" name="titre" required> <br>
 
-    <label for="description">Description de l'article :</label>
+    <label for="description"><h4>Description de l'article :</h4></label>
     <textarea id="description" name="description" required></textarea> <br>
 
-    <label for="contenue">Contenu:</label>
+    <label for="contenue"><h4>Contenu:</h4></label>
     <textarea id="contenue" name="contenue" required></textarea> <br>
 
-    <label for="categories">Catégories :</label>
+    <label for="categories"><h4>Catégories :</h4></label>
     <select id="categories" name="categories[]" multiple required>
         <?php
         // Connexion à la base de données pour récupérer les catégories
@@ -33,7 +33,7 @@
             echo '<option value="' . $categorie['categorie_id'] . '">' . htmlspecialchars($categorie['nom']) . '</option>';
         }
         ?>
-    </select>
+    </select><br>
 
     <input type="submit" value="Créer l'article">
 </form>
