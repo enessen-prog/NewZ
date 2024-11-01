@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="fr">
+<?php include 'header.php'; ?>
+
 <head>
     <meta charset="UTF-8">
     <title>Créer un article</title>
@@ -15,13 +15,13 @@
     <?php endif; ?>
 
     <label for="titre">Titre de l'article :</label>
-    <input type="text" id="titre" name="titre" required>
+    <input type="text" id="titre" name="titre" required> <br>
 
     <label for="description">Description de l'article :</label>
-    <textarea id="description" name="description" required></textarea>
+    <textarea id="description" name="description" required></textarea> <br>
 
     <label for="contenue">Contenu:</label>
-    <textarea id="contenue" name="contenue" required></textarea>
+    <textarea id="contenue" name="contenue" required></textarea> <br>
 
     <label for="categories">Catégories :</label>
     <select id="categories" name="categories[]" multiple required>
@@ -39,3 +39,4 @@
 </form>
 </body>
 </html>
+
