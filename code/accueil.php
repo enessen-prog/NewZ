@@ -34,8 +34,8 @@
                     die("La connexion a échoué: " . $conn->connect_error);
                 }
 
-                // Récupérer tous les pseudos distincts
-                $sql = "SELECT DISTINCT pseudo FROM article";
+                // Récupérer tous les pseudos distincts de la table user
+                $sql = "SELECT DISTINCT pseudo FROM user";
                 $pseudos = $conn->query($sql);
 
                 // Boucle pour afficher chaque pseudo comme option
@@ -44,13 +44,12 @@
                         echo "<option value='" . htmlspecialchars($row['pseudo']) . "'>" . htmlspecialchars($row['pseudo']) . "</option>";
                     }
                 }
-
                 ?>
             </select>
             <button class="filtre" type="submit">
-                    <div class="text">
-                        Filtrer
-                    </div>
+                <div class="text">
+                    Filtrer
+                </div>
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"></path>
                 </svg>
@@ -58,83 +57,39 @@
         </form>
     </div>
 
-    <div class="background">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
     <div class="articles">
         <?php
         // Récupération du pseudo sélectionné depuis le formulaire
         $selectedPseudo = isset($_GET['pseudo']) ? $_GET['pseudo'] : '';
 
-        // Modification de la requête SQL selon le pseudo sélectionné
-        $sql = "SELECT titre, description, pseudo, contenue FROM article";
+        // Modification de la requête SQL pour inclure le nom de la catégorie
+        $sql = "
+            SELECT a.article_id, a.titre, a.description, u.pseudo, a.contenue, c.nom
+            FROM article a
+            JOIN user u ON a.user_id = u.user_id
+            LEFT JOIN article_categorie ac ON a.article_id = ac.article_id
+            LEFT JOIN categorie c ON ac.categorie_id = c.categorie_id
+        ";
+
+        // Ajouter une condition si un pseudo est sélectionné
         if ($selectedPseudo) {
-            $sql .= " WHERE pseudo = '" . $conn->real_escape_string($selectedPseudo) . "'"; // Protection contre les injections SQL
+            $sql .= " WHERE u.pseudo = '" . $conn->real_escape_string($selectedPseudo) . "'";
         }
-        $sql .= " ORDER BY titre DESC";
+
+        $sql .= " ORDER BY a.titre DESC";
         $result = $conn->query($sql);
 
-        // Vérification et affichage des articles filtrés
+        // Vérification et affichage des articles avec la catégorie associée
         if ($result->num_rows > 0) {
             while($row = $result->fetch_assoc()) {
                 echo "<div class='article'>";
-                echo "<h2>" . htmlspecialchars($row['titre']) . "</h2>";
+                echo "<h2><a href='articles.php?id=" . htmlspecialchars($row['article_id']) . "'>" . htmlspecialchars($row['titre']) . "</a></h2>";
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
-                echo "<p>" . htmlspecialchars($row['pseudo']) . "</p>";
+                echo "<p><em>Auteur : " . htmlspecialchars($row['pseudo']) . "</em></p>";
+                echo "<p><em>Catégorie : " . htmlspecialchars($row['nom'] ?? 'Non spécifiée') . "</em></p>"; // Mise à jour ici
                 echo "</div>";
             }
         } else {
-            // Message si aucun article ne correspond au filtre
             echo "<div class='no-article'>";
             echo "<p>Aucun article disponible pour ce filtre. Revenez plus tard pour découvrir de nouveaux articles !</p>";
             echo "</div>";
@@ -143,8 +98,6 @@
         $conn->close();
         ?>
     </div>
-
-
 </main>
 
 <?php include 'footer.php'; ?>
